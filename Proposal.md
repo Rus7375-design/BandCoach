@@ -12,6 +12,10 @@ Our user is a student preparing for the IELTS Academic Writing Task 2. They subm
 
 ## 2. Ai feature and evaluation
 
+The AI feature is an LLM scorer that uses RAG over a corpus of already scored essays.
+1.Embedding search finds scored essays similar to the submitted one.
+2.The LLM uses these examples and the public band descriptors to score the four criteria: Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy.
+3.The LLM writes corrections that quote the essay, and our code checks that each quote really appears in it.
 
 ## 3. Agentic tools
 
