@@ -6,7 +6,7 @@ Section: CSS4007-ENG-6
 ## 1. Problem and User
 
 
-## 2. Ai feature and elevation
+## 2. Ai feature and evaluation
 
 
 ## 3. Agentic tools
