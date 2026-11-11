@@ -29,7 +29,7 @@ The dataset does not say who assigned the band labels, so the report will state 
 
 ## 3. Agentic tools
 
-Our main tool is Claude Code (paid). [Confirm: if Rustam uses a different tool, name it here.] Any switch of tools will be recorded in DECISIONS.md.
+Our main tool is Claude Code (paid). Any switch of tools will be recorded in DECISIONS.md.
 
 ## 4. MVP and stretch goals
 
