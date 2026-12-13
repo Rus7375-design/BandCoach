@@ -8,8 +8,10 @@ Changes after PLAN.md, and where the agent was wrong. Newest first.
 ## 13 Dec — Late start: the whole pipeline was built on the code-freeze day
 
 By 13 Dec the repository had only the proposal (7–11 Nov), PLAN.md and CLAUDE.md (25 Nov),
-and no code. The reason is simple: we were busy with exams in our other courses and did not
-leave ourselves time for the project until the last day. This also means the checkpoint
+and no code. We had worked on the project before that, but we did not commit that work, so
+none of it is in the repository; all code in the repository was written on 13 Dec, as the
+agent logs show. We were also busy with exams in our other courses and left the main part of
+the project until the last day. This also means the checkpoint
 (16 Nov) did not have a working end-to-end version as the requirements ask: at that date the
 repository only had the proposal. TODO: what the instructors answered about the checkpoint.
 We split the work so that both of us could build in parallel on separate branches:
@@ -65,8 +67,8 @@ The mapping is in `clean_band()` in `bandcoach/data.py`, with a comment.
 
 The proposal named the free Gemini API. In PLAN.md and in the code we use the Anthropic Claude
 API with `claude-haiku-5-5` (paid, about $0.10 per 1M input tokens).
-TODO (Dosymzhan): the reason we switched, in one sentence. The switch happened between the proposal
-(11 Nov) and PLAN.md (25 Nov) and was not written down at the time.
+Why: when we wrote PLAN.md (25 Nov) Claude seemed a better option to us than Gemini. The switch
+was not written down at the time, which is why it appears here only now.
 Cost is controlled by the on-disk cache: the evaluation is paid for once.
 
 ## Dataset
