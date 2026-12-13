@@ -20,8 +20,23 @@ BandCoach is a practice tool. It is not an official assessment and is not affili
    the overall band with the official IELTS rounding rule and **drops any correction whose
    quoted text is not in the essay**. Broken JSON is retried once, then an error is shown.
 
-We measure the score error on held-out test essays against a text-feature baseline and against
-the same LLM without retrieval: see [eval/results.md](eval/results.md).
+## Results
+
+100 held-out test essays, stratified across bands, model `claude-haiku-5-5`
+([eval/results.md](eval/results.md)):
+
+| System | MAE | ±0.5 | ±1.0 | Pearson r |
+|---|---|---|---|---|
+| Baseline (Ridge on text features) | 1.34 | 22% | 47% | 0.40 |
+| LLM zero-shot | 1.47 | 34% | 48% | 0.41 |
+| LLM + few-shot retrieval (BandCoach) | 1.34 | 37% | 51% | 0.53 |
+
+Retrieval clearly helps the LLM, and few-shot is best on three of four metrics, but it only
+ties the baseline on MAE, so our success criterion was not fully met. The LLM scores about one
+band below the dataset labels, mostly on essays labelled 6.5+
+([eval/error_analysis.md](eval/error_analysis.md)); see the dataset limitation below.
+Corrections are checked by hand with `eval/corrections_sample.py`
+([eval/corrections_check.md](eval/corrections_check.md)).
 
 ## Setup (from a clean machine)
 
@@ -51,6 +66,8 @@ laptop CPU); the vectors are cached in `cache/`.
 streamlit run app.py          # web page at http://localhost:8501
 pytest -q                     # tests (no API calls, the LLM is mocked)
 python eval/run_eval.py --n 100   # evaluation, writes eval/results.md
+python eval/analyze.py             # error analysis from eval/predictions.csv (no API calls)
+python eval/corrections_sample.py --n 15   # sheet for the manual corrections check
 ```
 
 LLM answers are cached on disk (`cache/llm/`, keyed by a hash of the prompt), so a rerun of the
@@ -69,6 +86,8 @@ bandcoach/
   pipeline.py          retrieval -> prompt -> LLM -> validation (used by the app and eval)
   baseline.py          text features + Ridge regression
 eval/run_eval.py       baseline vs zero-shot vs few-shot
+eval/analyze.py        error analysis by label range
+eval/corrections_sample.py  corrections sheet for the manual rubric check
 tests/                 pytest tests
 agent-logs/            exported agent sessions
 ```
