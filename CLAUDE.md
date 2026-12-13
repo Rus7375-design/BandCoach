@@ -6,7 +6,7 @@ score (overall + 4 criteria) and specific corrections. The scoring uses LLM call
 retrieval from scored sample essays. Full plan: see PLAN.md — read it before larger changes.
 
 ## Stack
-- Python 3.11 or 3.12, Streamlit, pytest
+- Python 3.11-3.13, Streamlit, pytest
 - LLM: Anthropic Claude via the official `anthropic` Python SDK; key in `ANTHROPIC_API_KEY`,
   model name in `LLM_MODEL`
 - Retrieval: sentence-transformers `all-MiniLM-L6-v2`, numpy cosine similarity

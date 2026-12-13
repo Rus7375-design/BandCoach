@@ -69,9 +69,11 @@ The model also returns an overall band, but we recompute it from the four criter
 official IELTS rounding (mean, .25 → .5, .75 → next whole band). The model's own overall is kept
 only for comparison.
 
-## Python 3.12 instead of 3.11
+## Python 3.12 / 3.13 instead of 3.11
 
-CLAUDE.md says 3.11; the laptop has 3.12, and all libraries work on it. README says 3.11 or 3.12.
+CLAUDE.md said 3.11, but neither of us had it installed: Dosymzhan's venv is Python 3.12,
+Rustam's is 3.13. All tests pass on both, so README and CLAUDE.md now say 3.11-3.13.
+requirements.txt has lower bounds only, so the exact library versions can differ between us.
 
 ## Added `bandcoach/pipeline.py`
 

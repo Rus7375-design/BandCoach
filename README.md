@@ -40,7 +40,7 @@ Corrections are checked by hand with `eval/corrections_sample.py`
 
 ## Setup (from a clean machine)
 
-Needs Python 3.11 or 3.12 and git. On Windows (PowerShell):
+Needs Python 3.11-3.13 and git. On Windows (PowerShell):
 
 ```powershell
 git clone https://github.com/Rus7375-design/BandCoach.git
