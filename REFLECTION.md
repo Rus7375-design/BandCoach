@@ -14,8 +14,24 @@ Facts (Dosymzhan's session, 13 Dec, Claude Code):
 - Writing the interface for Rustam's part and the prompt Rustam gave his own agent.
 - Analysing the evaluation results (bias by label range).
 
-Facts (Rustam's session, 13 Dec): TODO Rustam — data loading and cleaning, baseline,
-evaluation script; his agent handed the coding to a "coder" sub-agent and then reviewed it.
+Facts (Rustam's session, 13 Dec, Claude Code, Opus 5.5; log: agent-logs/2026-12-13-rustam-data-baseline-eval.md):
+- Reading CLAUDE.md, PLAN.md, DECISIONS.md and Dosymzhan's code, then writing a short plan and
+  waiting for approval (CLAUDE.md rule) before any code.
+- Setting up the environment: the .venv (Python 3.13) had no packages; the agent installed them.
+- Downloading the dataset and looking at the raw data: dirty `band` values ('7\r\r', '<4\r'),
+  several formats of criterion bands in the evaluation text.
+- Prototyping the criterion regex on the real data and measuring how many rows it parses.
+- Handing the code to a "coder" sub-agent (Sonnet-level work, per our CLAUDE.md model split)
+  with a full spec: data.py, baseline.py, eval/run_eval.py and three test files. The main agent
+  then read the code, ran pytest (59 passed) and sanity-checked the parsed criteria.
+- Running the evaluation: first --n 5 (shown to Rustam), then --n 100 after his OK; breaking
+  the error down by band range.
+- Three commits and the push; writing the PR text (GitHub CLI was not installed, so Rustam
+  opened the PR himself); explaining a failed `git switch main`; exporting this session.
+
+What Rustam kept for himself: approving the plan and the n=100 run (API spend), the API key in
+.env, opening and merging the PR, the text of DECISIONS.md / REFLECTION.md, the manual
+corrections check.
 
 What we kept for ourselves: TODO (decisions, API key and payment, review, ...).
 
@@ -30,6 +46,29 @@ Facts to check against the logs:
   with no visible output.
 - TODO: real mistakes of the coding agent that we caught (wrong code, wrong assumption,
   a test it skipped...). Each with: what happened, how we noticed, what we changed.
+
+Facts (Rustam's session, 13 Dec) — to check against the log:
+- The dirty `band` values were found by the agent, by counting the raw values in the CSV
+  before writing any code (574 '<4' in train, 38 in test; up to 13 trailing '\r'/'\n').
+- The first criterion regex parsed all 4 bands in only 4,490 of 9,833 train rows: it missed
+  "### Task Achievement: 4.5" and "Suggested Band Score (Coherence and Cohesion): 6".
+  The agent noticed by measuring coverage on the real data, changed the regex → 9,731 rows.
+- A sanity check showed the IELTS-rounded mean of the parsed criteria equals `band` in only
+  ~28% of rows. The agent's own check regex then read "**<4**" as 4 and reported 777 rows
+  off by ≥ 1.5, which looked like a parsing bug; printing those rows showed the parsing was
+  right and the dataset itself is inconsistent (e.g. criteria 2–3, overall "5").
+- The leakage filter removed 605 train essays that are also in test — not expected from the
+  dataset card.
+- The "coder" sub-agent's code had no bug found in review; it flagged itself that
+  eval/results.md refers to a DECISIONS.md entry ('<4' → 3.5) that did not exist yet.
+- The stratified sample takes equal numbers per band, so labels 8–9 are over-represented
+  compared with the test set; this is where the LLM is furthest off (≈ −2.4 bands).
+- The agent planned to open the PR with `gh`, but the GitHub CLI was not installed.
+- The agent once wrote a helper file outside the project folder by mistake and deleted it.
+- `git switch main` failed half-way ("Deletion of directory 'bandcoach' failed": the folder
+  was locked by another program); the working tree was left with deleted files until
+  `git switch -f main`. Nothing was lost because everything was committed and pushed.
+- Python versions disagree: CLAUDE.md says 3.11, DECISIONS.md 3.12, the .venv used 3.13.
 
 ## 3. What we would do differently
 
