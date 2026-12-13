@@ -44,7 +44,7 @@ of the agent's marks for that row (Y) or not (N, and which mark we would change)
 | 69-4 | we will discuss both the views and provide evidence on why i | Y | Y |
 | 69-7 | to acquire a job in the field of doctor | Y | Y |
 
-**Agreement (fill in):** Dosymzhan 14 / 15, Rustam __ / 15.
+**Agreement:** Dosymzhan 14 / 15, Rustam 15 / 15.
 
 ## Essay 489 — label 4.0, predicted 5.0 (task_response 5.0, coherence_cohesion 5.0, lexical_resource 5.0, grammatical_range_accuracy 4.0)
 

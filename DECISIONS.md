@@ -49,7 +49,8 @@ instead (eval/corrections_check.md). Result: real errors 92%, correct fixes 89%,
 This is an LLM judging an LLM, so it is weaker evidence than our own check. To measure how
 much we can trust it, each of us re-checks 15 random rows and records how often we agree.
 Spot-check: Dosymzhan agreed with all three agent marks in 14 of 15 rows and disagreed on one
-(82-8, "reflects clearly your level"). TODO: Rustam's result. We did not change the agent's
+(82-8, "reflects clearly your level"). Rustam agreed with all three agent marks in 15 of 15
+rows, including 82-8. We did not change the agent's
 marks; the totals above are the agent's.
 
 ## Label '<4' mapped to 3.5
