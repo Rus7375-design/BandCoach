@@ -6,7 +6,7 @@ score (overall + 4 criteria) and specific corrections. The scoring uses LLM call
 retrieval from scored sample essays. Full plan: see PLAN.md — read it before larger changes.
 
 ## Stack
-- Python 3.11, Streamlit, pytest
+- Python 3.11 or 3.12, Streamlit, pytest
 - LLM: Anthropic Claude via the official `anthropic` Python SDK; key in `ANTHROPIC_API_KEY`,
   model name in `LLM_MODEL`
 - Retrieval: sentence-transformers `all-MiniLM-L6-v2`, numpy cosine similarity
@@ -20,10 +20,13 @@ bandcoach/
   retrieval.py         embed essays, top-k similar scored essays
   prompt.py            build the prompt with few-shot examples
   llm.py               LLM client, caching, retry
-  scoring.py           JSON validation, IELTS band rounding
+  scoring.py           JSON validation, IELTS band rounding, quote check
+  pipeline.py          retrieval -> prompt -> LLM -> validation (used by app and eval)
   baseline.py          text features + Ridge regression
 eval/
   run_eval.py          compares baseline / zero-shot / few-shot, writes eval/results.md
+  analyze.py           error analysis of eval/predictions.csv
+  corrections_sample.py  sheet for the manual corrections check
 tests/                 pytest tests
 data/                  datasets (large raw files are git-ignored)
 agent-logs/            exported agent sessions

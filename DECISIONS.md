@@ -14,6 +14,24 @@ Dosymzhan — retrieval, prompt, LLM client, scoring, pipeline, UI, tests for th
 Rustam — data loading and split, baseline, evaluation script.
 The interface between the parts was fixed first (see "Interface" below).
 
+## 13 Dec — Evaluation result: the success criterion was only partly met
+
+PLAN.md: "system 3 has a lower MAE than the baseline and than system 2". On 100 test essays
+(eval/results.md): few-shot MAE 1.34 vs zero-shot 1.47 — retrieval helps; but the baseline
+also has MAE 1.34, so few-shot does **not** beat it on MAE. Few-shot is best on the other
+metrics (±0.5: 37% vs 22%, ±1.0: 51% vs 47%, Pearson 0.53 vs 0.40).
+Why (from eval/predictions.csv): the LLM scores about 1 band lower than the labels on average
+(mean signed error −1.00 zero-shot, −0.90 few-shot; baseline +0.04). The gap is almost all in
+essays labelled 6.5+ (few-shot MAE 2.02 there, 0.74–0.78 below 6.5). The stratified sample has
+many 8–9 labels, which look generous for these essays. The baseline wins MAE by predicting
+close to the middle of the scale. We report this as it is and do not tune on the test set.
+TODO: our own conclusion (e.g. calibrate on the pool, or check a few 8+ essays by hand).
+
+## Label '<4' mapped to 3.5
+
+Some essays in the dataset are labelled '<4'. data.py maps them to 3.5 so they can be used as
+numbers. TODO (Rustam): why 3.5 rather than dropping them.
+
 ## Gemini (proposal) → Claude (plan and code)
 
 The proposal named the free Gemini API. In PLAN.md and in the code we use the Anthropic Claude
@@ -52,7 +70,7 @@ CLAUDE.md says 3.11; the laptop has 3.12, and all libraries work on it. README s
 ## Added `bandcoach/pipeline.py`
 
 Not in the CLAUDE.md layout. The app and the evaluation both need "retrieve → prompt → LLM →
-validate, retry once"; one function avoids two copies. TODO: update the layout in CLAUDE.md.
+validate, retry once"; one function avoids two copies. CLAUDE.md layout updated.
 
 ## Interface between the parts
 
