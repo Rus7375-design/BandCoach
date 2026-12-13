@@ -230,3 +230,5 @@ venv/
 data/raw/
 *.log
 .DS_Store
+# BandCoach: LLM response cache and pool embeddings (regenerated locally)
+cache/

@@ -1,0 +1,69 @@
+# Decisions
+
+Changes after PLAN.md, and where the agent was wrong. Newest first.
+
+> DRAFT written with the agent on 13 Dec. Every entry must be checked and finished by us;
+> lines marked TODO need our own words.
+
+## 13 Dec — Late start: the whole pipeline was built on the code-freeze day
+
+By 13 Dec the repository had only the proposal, PLAN.md and CLAUDE.md, no code.
+TODO: say honestly why (and what happened at the checkpoint).
+We split the work so that both of us could build in parallel on separate branches:
+Dosymzhan — retrieval, prompt, LLM client, scoring, pipeline, UI, tests for them;
+Rustam — data loading and split, baseline, evaluation script.
+The interface between the parts was fixed first (see "Interface" below).
+
+## Gemini (proposal) → Claude (plan and code)
+
+The proposal named the free Gemini API. In PLAN.md and in the code we use the Anthropic Claude
+API with `claude-haiku-5-5` (paid, about $0.10 per 1M input tokens).
+TODO: our real reason (e.g. we already pay for Claude Code, one provider for agent and app).
+Cost is controlled by the on-disk cache: the evaluation is paid for once.
+
+## Dataset
+
+PLAN.md named `chillies/ielts-writing-task2-essays`; we use
+`chillies/IELTS-writing-task-2-evaluation` (the one in the proposal): columns `prompt`, `essay`,
+`evaluation`, `band`, ~9.8k train / 491 test. The four criterion bands are not separate columns;
+they are parsed from the `evaluation` text, which looks model-generated. We report this as a
+limitation: our "ground truth" may not be examiner scores.
+
+## Roles differ from the proposal
+
+The proposal gave data/retrieval/baseline to Dosymzhan and LLM/UI/eval to Rustam; PLAN.md and the
+actual work are the other way round for data/baseline/eval (see above). TODO: confirm.
+
+## Quote check kept from the proposal
+
+PLAN.md did not mention it; the proposal did. `scoring.py` drops any correction whose quoted
+"original" text is not in the essay (case and spacing ignored). The UI says how many were hidden.
+
+## Overall band is computed by our code, not by the model
+
+The model also returns an overall band, but we recompute it from the four criteria with the
+official IELTS rounding (mean, .25 → .5, .75 → next whole band). The model's own overall is kept
+only for comparison.
+
+## Python 3.12 instead of 3.11
+
+CLAUDE.md says 3.11; the laptop has 3.12, and all libraries work on it. README says 3.11 or 3.12.
+
+## Added `bandcoach/pipeline.py`
+
+Not in the CLAUDE.md layout. The app and the evaluation both need "retrieve → prompt → LLM →
+validate, retry once"; one function avoids two copies. TODO: update the layout in CLAUDE.md.
+
+## Interface between the parts
+
+- `bandcoach.data.load_split() -> (pool_df, test_df)`, columns `prompt, essay, band, tr, cc, lr,
+  gra` (criterion bands as floats, NaN if they could not be parsed). Test essays are never in the
+  pool.
+- `bandcoach.pipeline.grade_essay(question, essay, retriever=None|Retriever, k=3) -> ScoreResult`
+  (`.overall`, `.criteria`, `.corrections`).
+- `bandcoach.retrieval.Retriever(pool_df)`.
+
+## Where the agent was wrong and how we noticed
+
+TODO: each of us adds real cases from our own sessions (agent-logs/). For every case: what the
+agent did, how we noticed (test failed, output looked wrong, we read the code), what we changed.

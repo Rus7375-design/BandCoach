@@ -1,0 +1,8 @@
+anthropic>=0.40
+python-dotenv>=1.0
+streamlit>=1.35
+sentence-transformers>=3.0
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+pytest>=8.0
