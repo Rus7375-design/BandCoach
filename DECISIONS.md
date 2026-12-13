@@ -2,13 +2,16 @@
 
 Changes after PLAN.md, and where the agent was wrong. Newest first.
 
-> DRAFT written with the agent on 13 Dec. Every entry must be checked and finished by us;
-> lines marked TODO need our own words.
+> Written on 13 Dec with the coding agent from our answers, the git history and the session
+> logs. Remaining TODOs are marked.
 
 ## 13 Dec — Late start: the whole pipeline was built on the code-freeze day
 
-By 13 Dec the repository had only the proposal, PLAN.md and CLAUDE.md, no code.
-TODO: say honestly why (and what happened at the checkpoint).
+By 13 Dec the repository had only the proposal (7–11 Nov), PLAN.md and CLAUDE.md (25 Nov),
+and no code. The reason is simple: we were busy with exams in our other courses and did not
+leave ourselves time for the project until the last day. This also means the checkpoint
+(16 Nov) did not have a working end-to-end version as the requirements ask: at that date the
+repository only had the proposal. TODO: what the instructors answered about the checkpoint.
 We split the work so that both of us could build in parallel on separate branches:
 Dosymzhan — retrieval, prompt, LLM client, scoring, pipeline, UI, tests for them;
 Rustam — data loading and split, baseline, evaluation script.
@@ -25,7 +28,15 @@ Why (from eval/predictions.csv): the LLM scores about 1 band lower than the labe
 essays labelled 6.5+ (few-shot MAE 2.02 there, 0.74–0.78 below 6.5). The stratified sample has
 many 8–9 labels, which look generous for these essays. The baseline wins MAE by predicting
 close to the middle of the scale. We report this as it is and do not tune on the test set.
-TODO: our own conclusion (e.g. calibrate on the pool, or check a few 8+ essays by hand).
+Our conclusion: the main problem is the labels, not only the model. In the dataset the
+rounded mean of the four criterion bands equals the overall `band` in only about 28% of rows
+(found in Rustam's session), and some essays look clearly mis-labelled: essay 286 is garbled
+text but is labelled 6.0 (Claude gave 3.0). Because our sample takes equal numbers per band,
+these high labels weigh a lot in the MAE. So "beat the baseline on MAE against these labels" was
+a weak success criterion; we chose it before looking at the labels. With more time we would
+(1) check a sample of 8+ essays by hand to see whether the labels or the model are wrong,
+(2) report the metrics on a sample with the test set's real band distribution, and
+(3) if the model is consistently low, calibrate it on the pool (never on the test set).
 
 ## 13 Dec — Corrections were checked by the coding agent, with a human spot-check
 
@@ -35,7 +46,9 @@ instead (eval/corrections_check.md). Result: real errors 92%, correct fixes 89%,
 90%. Quote validity, from the automatic quote check: 113 / 114 (99%).
 This is an LLM judging an LLM, so it is weaker evidence than our own check. To measure how
 much we can trust it, each of us re-checks 15 random rows and records how often we agree.
-TODO: agreement result, and whether we changed any marks.
+Spot-check: Dosymzhan agreed with all three agent marks in 14 of 15 rows and disagreed on one
+(82-8, "reflects clearly your level"). TODO: Rustam's result. We did not change the agent's
+marks; the totals above are the agent's.
 
 ## Label '<4' mapped to 3.5
 
@@ -52,7 +65,8 @@ The mapping is in `clean_band()` in `bandcoach/data.py`, with a comment.
 
 The proposal named the free Gemini API. In PLAN.md and in the code we use the Anthropic Claude
 API with `claude-haiku-5-5` (paid, about $0.10 per 1M input tokens).
-TODO: our real reason (e.g. we already pay for Claude Code, one provider for agent and app).
+TODO (Dosymzhan): the reason we switched, in one sentence. The switch happened between the proposal
+(11 Nov) and PLAN.md (25 Nov) and was not written down at the time.
 Cost is controlled by the on-disk cache: the evaluation is paid for once.
 
 ## Dataset
@@ -65,8 +79,11 @@ limitation: our "ground truth" may not be examiner scores.
 
 ## Roles differ from the proposal
 
-The proposal gave data/retrieval/baseline to Dosymzhan and LLM/UI/eval to Rustam; PLAN.md and the
-actual work are the other way round for data/baseline/eval (see above). TODO: confirm.
+The proposal gave data/retrieval/baseline to Dosymzhan and LLM/UI/eval to Rustam. We followed
+PLAN.md instead, and the git history confirms it: Dosymzhan committed retrieval, prompt, LLM
+client, scoring, pipeline, the Streamlit page and their tests, plus the error analysis and the
+corrections sheet; Rustam committed data loading and cleaning, the baseline, the evaluation
+script and its results. Both of us wrote documentation and exported our own agent sessions.
 
 ## Quote check kept from the proposal
 
@@ -101,5 +118,20 @@ validate, retry once"; one function avoids two copies. CLAUDE.md layout updated.
 
 ## Where the agent was wrong and how we noticed
 
-TODO: each of us adds real cases from our own sessions (agent-logs/). For every case: what the
-agent did, how we noticed (test failed, output looked wrong, we read the code), what we changed.
+From Dosymzhan's session (agent-logs/2026-12-13-dosymzhan-code-freeze.md):
+- **Interface written before looking at the data.** The agent sent Rustam the interface
+  (`band` as a number) before checking the raw CSV. Its own smoke test then printed values like
+  `'7\r\r'` and `'<4\r'`; the agent told Rustam in a follow-up message to clean them.
+  Lesson: look at real data before fixing an interface.
+- **Wrong Python version in our docs.** The agent wrote "Python 3.12" into DECISIONS.md and
+  README because that was on Dosymzhan's laptop. Rustam's agent found that his `.venv` is 3.13;
+  we corrected the docs to 3.11–3.13.
+- **Tools it assumed were there.** The agent first tried the GitHub CLI (`gh`), which is not
+  installed, and could not read the repository while it was private; it switched to plain git
+  and the public API. Rustam's agent had the same `gh` problem when opening the PR.
+- **Agent as a judge.** For the corrections rubric the agent's marks differed from Dosymzhan's
+  in 1 of 15 spot-checked rows, so its 92% / 89% / 90% should be read as approximate.
+
+From Rustam's session: see REFLECTION.md section 2 (criterion regex that first parsed only
+4,490 of 9,833 rows, the "**<4**" check that looked like a parsing bug, the half-failed
+`git switch main`). TODO (Rustam): pick the cases you want here and write them in your words.
