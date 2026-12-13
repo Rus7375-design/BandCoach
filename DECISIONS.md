@@ -70,7 +70,7 @@ CLAUDE.md says 3.11; the laptop has 3.12, and all libraries work on it. README s
 ## Added `bandcoach/pipeline.py`
 
 Not in the CLAUDE.md layout. The app and the evaluation both need "retrieve → prompt → LLM →
-validate, retry once"; one function avoids two copies. TODO: update the layout in CLAUDE.md.
+validate, retry once"; one function avoids two copies. CLAUDE.md layout updated.
 
 ## Interface between the parts
 
