@@ -27,6 +27,16 @@ many 8–9 labels, which look generous for these essays. The baseline wins MAE b
 close to the middle of the scale. We report this as it is and do not tune on the test set.
 TODO: our own conclusion (e.g. calibrate on the pool, or check a few 8+ essays by hand).
 
+## 13 Dec — Corrections were checked by the coding agent, with a human spot-check
+
+PLAN.md planned a manual rubric check of corrections by both of us. On the code-freeze day we
+asked the coding agent (Claude Code) to apply the rubric to all 113 corrections from 15 essays
+instead (eval/corrections_check.md). Result: real errors 92%, correct fixes 89%, clear reasons
+90%. Quote validity, from the automatic quote check: 113 / 114 (99%).
+This is an LLM judging an LLM, so it is weaker evidence than our own check. To measure how
+much we can trust it, each of us re-checks 15 random rows and records how often we agree.
+TODO: agreement result, and whether we changed any marks.
+
 ## Label '<4' mapped to 3.5
 
 Some essays in the dataset are labelled '<4'. data.py maps them to 3.5 so they can be used as

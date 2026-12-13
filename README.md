@@ -35,8 +35,9 @@ Retrieval clearly helps the LLM, and few-shot is best on three of four metrics, 
 ties the baseline on MAE, so our success criterion was not fully met. The LLM scores about one
 band below the dataset labels, mostly on essays labelled 6.5+
 ([eval/error_analysis.md](eval/error_analysis.md)); see the dataset limitation below.
-Corrections are checked by hand with `eval/corrections_sample.py`
-([eval/corrections_check.md](eval/corrections_check.md)).
+Corrections (113 from 15 essays, [eval/corrections_check.md](eval/corrections_check.md)): 99% quote
+the essay correctly; by our rubric 92% are real errors, 89% correct fixes and 90% clear reasons.
+These rubric marks were given by the coding agent and spot-checked by us (see DECISIONS.md).
 
 ## Setup (from a clean machine)
 
