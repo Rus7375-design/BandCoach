@@ -30,7 +30,13 @@ TODO: our own conclusion (e.g. calibrate on the pool, or check a few 8+ essays b
 ## Label '<4' mapped to 3.5
 
 Some essays in the dataset are labelled '<4'. data.py maps them to 3.5 so they can be used as
-numbers. TODO (Rustam): why 3.5 rather than dropping them.
+numbers. Why 3.5 rather than dropping them: '<4' is the dataset's only label below band 4
+(574 of 9,833 train rows and 38 of 491 test rows; there are no other labels under 4). Dropping
+them would remove the whole low end of the scale from the few-shot pool and from the test set,
+so we could not check how the system scores weak essays. 3.5 is the nearest valid band
+(0–9 in steps of 0.5) below 4. Limitation: '<4' only says "below 4", so an essay that really
+deserves 2.5 is counted as 3.5, and errors at the bottom of the scale may be slightly off.
+The mapping is in `clean_band()` in `bandcoach/data.py`, with a comment.
 
 ## Gemini (proposal) → Claude (plan and code)
 
