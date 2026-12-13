@@ -28,21 +28,21 @@ of the agent's marks for that row (Y) or not (N, and which mark we would change)
 
 | Row (essay-#) | Fragment | Dosymzhan agrees? | Rustam agrees? |
 |---|---|---|---|
-| 186-3 | who are seeking for crucial information | Y |  |
-| 186-5 | which just a small number of students can make it | Y |  |
-| 82-2 | from your academy | Y |  |
-| 82-7 | instead of including conversational potential as a must-have | Y |  |
-| 82-8 | This is because this type of document reflects clearly your  | N |  |
-| 261-4 | it may not be able to invest on the more tracks after bear a | Y |  |
-| 261-8 | the download of the music should be through the original lin | Y |  |
-| 428-2 | there are two main reasons is now believing that it can only | Y |  |
-| 428-3 | what exactly children needs to do in their upcoming times | Y |  |
-| 428-5 | Proof themselves as a best workers | Y |  |
-| 428-7 | In addtion, children who are gifted they can be a businessma | Y |  |
-| 272-5 | In other words, spending a considerable amount of time | Y |  |
-| 217-6 | each person is knowing what decisions made them better | Y |  |
-| 69-4 | we will discuss both the views and provide evidence on why i | Y |  |
-| 69-7 | to acquire a job in the field of doctor | Y |  |
+| 186-3 | who are seeking for crucial information | Y | Y |
+| 186-5 | which just a small number of students can make it | Y | Y |
+| 82-2 | from your academy | Y | Y |
+| 82-7 | instead of including conversational potential as a must-have | Y | Y |
+| 82-8 | This is because this type of document reflects clearly your  | N | Y |
+| 261-4 | it may not be able to invest on the more tracks after bear a | Y | Y |
+| 261-8 | the download of the music should be through the original lin | Y | Y |
+| 428-2 | there are two main reasons is now believing that it can only | Y | Y |
+| 428-3 | what exactly children needs to do in their upcoming times | Y | Y |
+| 428-5 | Proof themselves as a best workers | Y | Y |
+| 428-7 | In addtion, children who are gifted they can be a businessma | Y | Y |
+| 272-5 | In other words, spending a considerable amount of time | Y | Y |
+| 217-6 | each person is knowing what decisions made them better | Y | Y |
+| 69-4 | we will discuss both the views and provide evidence on why i | Y | Y |
+| 69-7 | to acquire a job in the field of doctor | Y | Y |
 
 **Agreement (fill in):** Dosymzhan 14 / 15, Rustam __ / 15.
 
